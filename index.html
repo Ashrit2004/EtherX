@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EtherX OneNote</title>
+  <style>
+    /* Login Page Styles */
+    .login-page, .register-page {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-container, .register-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      width: 350px;
+      text-align: center;
+      border: 1px solid #000;
+    }
+
+    .logo img {
+      width: 800px;
+      max-width: 110%;
+      margin-bottom: -80px;
+      object-fit: contain;
+    }
+
+    .login-container h2, .register-container h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #000;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #000;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 10px 10px 10px;
+      border: 1px solid #000;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #fff;
+      color: #000;
+    }
+
+    .input-icon {
+      position: absolute;
+      right: -10px;
+      top: 65%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      fill: #000;
+      pointer-events: none;
+    }
+
+    .remember-me {
+      text-align: left;
+      margin: 10px 0 20px;
+      font-size: 13px;
+    }
+
+    .remember-me input {
+      margin-right: 6px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #000;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #333;
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .extra-links a {
+      color: #000;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: #e74c3c;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .success-message {
+      color: #2ecc71;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Note App Styles */
+    :root {
+      --primary: #4a6fa5;
+      --secondary: #6b8cbc;
+      --light: #f5f7fa;
+      --dark: #2c3e50;
+      --success: #2ecc71;
+      --warning: #f39c12;
+      --danger: #e74c3c;
+      --gray: #95a5a6;
+      --border-radius: 8px;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .app-container {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .header {
+      background-color: white;
+      padding: 15px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo-icon {
+      font-size: 24px;
+      margin-right: 10px;
+      color: var(--primary);
+    }
+
+    .header-logo h1 {
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .user-info span {
+      margin-right: 15px;
+    }
+
+    .logout-btn {
+      background-color: var(--danger);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .logout-btn:hover {
+      background-color: #c0392b;
+    }
+
+    .container {
+      display: flex;
+      flex-grow: 1;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      width: 250px;
+      background-color: white;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .logo-icon {
+      font-size: 24px;
+      margin-right: 10px;
+      color: var(--primary);
+    }
+
+    .logo h1 {
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .categories {
+      margin-top: 30px;
+      flex-grow: 1;
+    }
+
+    .categories h3 {
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .category-list {
+      list-style: none;
+    }
+
+    .category-item {
+      padding: 10px 15px;
+      margin-bottom: 5px;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .category-item:hover {
+      background-color: rgba(74, 111, 165, 0.1);
+    }
+
+    .category-item.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .category-icon {
+      margin-right: 10px;
+      font-size: 18px;
+    }
+
+    .tags-section {
+      margin-top: 30px;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #e0e7ff;
+      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-right: 5px;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+
+    .tag:hover {
+      background-color: #d1dcff;
+    }
+
+    /* Main Content Styles */
+    .main-content {
+      flex-grow: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .search-bar {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      flex-grow: 1;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius) 0 0 var(--border-radius);
+      font-size: 16px;
+    }
+
+    .search-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0 20px;
+      border-radius: 0 var(--border-radius) var(--border-radius) 0;
+      cursor: pointer;
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      flex-grow: 1;
+    }
+
+    .note-card {
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .note-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .note-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .note-content {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+      max-height: 100px;
+      overflow: hidden;
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .note-tags {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .note-tag {
+      background-color: #e0e7ff;
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      margin-right: 5px;
+      margin-bottom: 5px;
+    }
+
+    .note-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: none;
+    }
+
+    .note-card:hover .note-actions {
+      display: flex;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      color: var(--gray);
+      cursor: pointer;
+      margin-left: 5px;
+      font-size: 14px;
+    }
+
+    .action-btn:hover {
+      color: var(--primary);
+    }
+
+    /* Note Editor Styles */
+    .note-editor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      display: none;
+    }
+
+    .editor-container {
+      background-color: white;
+      width: 90%;
+      max-width: 800px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .editor-header {
+      padding: 15px 20px;
+      background-color: var(--primary);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .editor-body {
+      padding: 20px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .editor-title {
+      width: 100%;
+      padding: 10px;
+      font-size: 20px;
+      border: none;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 15px;
+      outline: none;
+    }
+
+    .editor-content {
+      width: 100%;
+      min-height: 200px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius);
+      resize: vertical;
+      outline: none;
+    }
+
+    .editor-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .option-btn {
+      background-color: #f1f5f9;
+      border: none;
+      padding: 8px 12px;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .option-btn i {
+      margin-right: 5px;
+    }
+
+    .editor-footer {
+      padding: 15px 20px;
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .attachments {
+      margin-top: 15px;
+    }
+
+    .attachment-item {
+      display: flex;
+      align-items: center;
+      padding: 8px;
+      background-color: #f8f9fa;
+      border-radius: var(--border-radius);
+      margin-bottom: 5px;
+      justify-content: space-between;
+    }
+
+    .attachment-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .attachment-icon {
+      margin-right: 10px;
+      color: var(--primary);
+    }
+
+    .attachment-actions {
+      display: flex;
+    }
+
+    .attachment-action {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray);
+      margin-left: 5px;
+    }
+
+    .attachment-action:hover {
+      color: var(--primary);
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    /* Audio player styles */
+    .audio-player {
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    /* Image preview styles */
+    .image-preview {
+      max-width: 100%;
+      max-height: 200px;
+      margin-top: 10px;
+      border-radius: var(--border-radius);
+    }
+
+    /* Tag Input Styles */
+    .tag-input-container {
+      margin: 15px 0;
+    }
+
+    .tag-input {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius);
+      background: white;
+    }
+
+    .tag-input input {
+      border: none;
+      outline: none;
+      flex-grow: 1;
+      padding: 5px;
+      min-width: 100px;
+    }
+
+    .tag-input .tag {
+      display: flex;
+      align-items: center;
+      background-color: var(--primary);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .tag-input .tag .remove-tag {
+      margin-left: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .tag-input .tag .remove-tag:hover {
+      color: #ffcccc;
+    }
+
+    /* Category Select Styles */
+    .category-select {
+      margin: 15px 0;
+    }
+
+    .category-select label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .category-select select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius);
+      background: white;
+      font-size: 14px;
+    }
+
+    /* Loading Page Styles */
+    .loading-page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: radial-gradient(circle at center, #0b0b0d 60%, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .loading-page .main-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .loading-page .logo-container {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      animation: rotate 8s linear infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+    }
+
+    .loading-page .logo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards, glowPulse 4s ease-in-out infinite;
+    }
+
+    .loading-page .text-glow {
+      margin-top: 20px;
+      font-size: 48px;
+      font-weight: bold;
+      color: rgba(255, 217, 0, 0.655);
+      font-family: Arial, sans-serif;
+      filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.3))
+              drop-shadow(0 0 15px rgba(255, 215, 0, 0.2));
+      animation: glowPulse 3s ease-in-out infinite;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards 1s, glowPulse 4s ease-in-out infinite 2s;
+    }
+
+    /* Soft glow pulse */
+    @keyframes glowPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.3))
+                drop-shadow(0 0 15px rgba(255, 215, 0, 0.2));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.7))
+                drop-shadow(0 0 35px rgba(255, 215, 0, 0.4));
+        transform: scale(1.02);
+      }
+    }
+
+    /* Smooth rotation */
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Soft reveal */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 15px;
+      }
+
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div class="login-page" id="loginPage">
+    <div class="login-container">
+      <div class="logo">
+        <h2>
+            <img src="ether.jpg" alt="EtherX OneNote Logo">
+            </h2>
+      </div>
+     <h2>
+        Sign in to EtherX OneNote
+    </h2>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username">Email or Username</label>
+          <input type="text" id="username" placeholder="Enter your email or username" required>
+          <svg class="input-icon" viewBox="0 0 24 24">
+            <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+          </svg>
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+          <svg class="input-icon" viewBox="0 0 24 24">
+            <path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-7h-1V7a5 5 0 0 0-10 0v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-8-3a3 3 0 0 1 6 0v3H10V7z"/>
+          </svg>
+        </div>
+        <div class="remember-me">
+          <label><input type="checkbox" id="rememberMe" /> Remember me </label>
+        </div>
+        <div class="error-message" id="loginError">Invalid username or password. Please try again.</div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+      <div class="extra-links">
+        <p><a href="#" id="forgotPasswordLink">Forgot password?</a></p>
+        <p>Don't have an account? <a href="#" id="registerLink">Register</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Page -->
+  <div class="register-page" id="registerPage" style="display: none;">
+    <div class="register-container">
+      <div class="logo">
+        <img src="logo.png.jpg" alt="EtherX OneNote Logo">
+      </div>
+      <h2>Create an Account</h2>
+      <form id="registerForm">
+        <div class="input-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" placeholder="Choose a username" required>
+        </div>
+        <div class="input-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="Enter your email" required>
+        </div>
+        <div class="input-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Create a password" required>
+        </div>
+        <div class="input-group">
+          <label for="regConfirmPassword">Confirm Password</label>
+          <input type="password" id="regConfirmPassword" placeholder="Confirm your password" required>
+        </div>
+        <div class="error-message" id="registerError"></div>
+        <div class="success-message" id="registerSuccess">Registration successful! You can now login.</div>
+        <button type="submit" class="btn">Register</button>
+      </form>
+      <div class="extra-links">
+        <p>Already have an account? <a href="#" id="loginLink">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Page -->
+  <div class="loading-page" id="loadingPage" style="display: none;">
+    <div class="main-container">
+      <div class="logo-container shimmer">
+        <img src="logo.png" alt="Logo">
+      </div>
+      <div class="text-glow">EtherX-Note</div>
+    </div>
+  </div>
+
+  <!-- Note App -->
+  <div class="app-container" id="appContainer">
+    <div class="header">
+      <div class="header-logo">
+        <div class="header-logo-icon">📝</div>
+        <h1>EtherX OneNote</h1>
+      </div>
+      <div class="user-info">
+        <span id="userGreeting">Welcome, User!</span>
+        <button class="logout-btn" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+    
+    <div class="container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">📝</div>
+          <h1>SimpleNote</h1>
+        </div>
+        
+        <button class="btn btn-primary" id="newNoteBtn">
+          <i>+</i> New Note
+        </button>
+        
+        <div class="categories">
+          <h3>Categories</h3>
+          <ul class="category-list">
+            <li class="category-item active" data-category="all">
+              <span class="category-icon">📌</span> All Notes
+            </li>
+            <li class="category-item" data-category="Work">
+              <span class="category-icon">💼</span> Work
+            </li>
+            <li class="category-item" data-category="Study">
+              <span class="category-icon">🎓</span> Study
+            </li>
+            <li class="category-item" data-category="Fitness">
+              <span class="category-icon">💪</span> Fitness
+            </li>
+            <li class="category-item" data-category="Hobbies">
+              <span class="category-icon">🎨</span> Hobbies
+            </li>
+            <li class="category-item" data-category="Shopping">
+              <span class="category-icon">🛒</span> Shopping
+            </li>
+          </ul>
+        </div>
+        
+        <div class="tags-section">
+          <h3>Tags</h3>
+          <div class="tags-container" id="tagsContainer">
+            <span class="tag" data-tag="Important">Important</span>
+            <span class="tag" data-tag="To-Do">To-Do</span>
+            <span class="tag" data-tag="Meeting">Meeting</span>
+            <span class="tag" data-tag="Ideas">Ideas</span>
+            <span class="tag" data-tag="Project">Project</span>
+            <span class="tag" data-tag="Personal">Personal</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="search-bar">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search notes...">
+          <button class="search-btn" id="searchBtn">🔍</button>
+        </div>
+        
+        <div class="notes-header">
+          <h2 id="notesHeader">All Notes</h2>
+          <div class="view-options">
+            <button class="btn btn-outline" id="sortBtn">Sort by Date</button>
+          </div>
+        </div>
+        
+        <div class="notes-grid" id="notesContainer">
+          <!-- Notes will be dynamically added here -->
+        </div>
+      </div>
+    </div>
+    
+    <!-- Note Editor Modal -->
+    <div class="note-editor" id="noteEditor">
+      <div class="editor-container">
+        <div class="editor-header">
+          <h3 id="editorTitle">New Note</h3>
+          <button class="action-btn" id="closeEditor">✕</button>
+        </div>
+        
+        <div class="editor-body">
+          <input type="text" class="editor-title" id="noteTitle" placeholder="Note Title">
+          
+          <div class="category-select">
+            <label for="noteCategory">Category:</label>
+            <select id="noteCategory">
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Fitness">Fitness</option>
+              <option value="Hobbies">Hobbies</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          
+          <div class="editor-options">
+            <button class="option-btn" id="addChecklistBtn">
+              <i>✓</i> Checklist
+            </button>
+            <button class="option-btn" id="addImageBtn">
+              <i>🖼️</i> Add Image
+            </button>
+            <button class="option-btn" id="addFileBtn">
+              <i>📎</i> Add File
+            </button>
+            <button class="option-btn" id="addAudioBtn">
+              <i>🎵</i> Add Audio
+            </button>
+          </div>
+          
+          <!-- Tag Input -->
+          <div class="tag-input-container">
+            <label>Tags:</label>
+            <div class="tag-input" id="tagInput">
+              <input type="text" id="tagInputField" placeholder="Type a tag and press Enter">
+            </div>
+          </div>
+          
+          <!-- Hidden file inputs -->
+          <input type="file" id="imageInput" class="file-input" accept="image/*">
+          <input type="file" id="fileInput" class="file-input" accept="*">
+          <input type="file" id="audioInput" class="file-input" accept="audio/*">
+          
+          <textarea class="editor-content" id="noteContent" placeholder="Start typing your note here..."></textarea>
+          
+          <div class="attachments" id="attachmentsContainer">
+            <!-- Attachments will be added here -->
+          </div>
+        </div>
+        
+        <div class="editor-footer">
+          <div>
+            <button class="btn btn-outline" id="cancelNoteBtn">Cancel</button>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="saveNoteBtn">Save Note</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Authentication system
+    let validUsers = [
+      { username: "admin", password: "password123", email: "admin@example.com" },
+      { username: "user", password: "user123", email: "user@example.com" },
+      { username: "test", password: "test123", email: "test@example.com" }
+    ];
+
+    // Load users from localStorage if available
+    const savedUsers = localStorage.getItem('etherxUsers');
+    if (savedUsers) {
+      validUsers = JSON.parse(savedUsers);
+    }
+
+    // DOM Elements
+    const loginPage = document.getElementById('loginPage');
+    const registerPage = document.getElementById('registerPage');
+    const appContainer = document.getElementById('appContainer');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const loginError = document.getElementById('loginError');
+    const registerError = document.getElementById('registerError');
+    const registerSuccess = document.getElementById('registerSuccess');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const userGreeting = document.getElementById('userGreeting');
+    const registerLink = document.getElementById('registerLink');
+    const loginLink = document.getElementById('loginLink');
+    const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+
+    // Note App Elements
+    const notesContainer = document.getElementById('notesContainer');
+    const noteEditor = document.getElementById('noteEditor');
+    const newNoteBtn = document.getElementById('newNoteBtn');
+    const closeEditor = document.getElementById('closeEditor');
+    const cancelNoteBtn = document.getElementById('cancelNoteBtn');
+    const saveNoteBtn = document.getElementById('saveNoteBtn');
+    const noteTitle = document.getElementById('noteTitle');
+    const noteContent = document.getElementById('noteContent');
+    const noteCategory = document.getElementById('noteCategory');
+    const attachmentsContainer = document.getElementById('attachmentsContainer');
+    const imageInput = document.getElementById('imageInput');
+    const fileInput = document.getElementById('fileInput');
+    const audioInput = document.getElementById('audioInput');
+    const addImageBtn = document.getElementById('addImageBtn');
+    const addFileBtn = document.getElementById('addFileBtn');
+    const addAudioBtn = document.getElementById('addAudioBtn');
+    const tagInputField = document.getElementById('tagInputField');
+    const tagInput = document.getElementById('tagInput');
+    const tagsContainer = document.getElementById('tagsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const sortBtn = document.getElementById('sortBtn');
+    const notesHeader = document.getElementById('notesHeader');
+    const categoryItems = document.querySelectorAll('.category-item');
+
+    // Current note being edited
+    let currentNote = null;
+    let currentAttachments = [];
+    let currentTags = [];
+    let currentCategory = 'all';
+    let isSortedByDate = false;
+    let searchQuery = '';
+
+    // Sample notes data
+    let sampleNotes = [
+      {
+        id: 1,
+        title: "Meeting Notes",
+        content: "Discussed the new project timeline and deliverables. Need to follow up with the design team.",
+        category: "Work",
+        tags: ["Meeting", "Important"],
+        date: "2023-05-15",
+        attachments: []
+      },
+      {
+        id: 2,
+        title: "Gym Routine",
+        content: "Monday: Chest & Triceps\nTuesday: Back & Biceps\nWednesday: Legs\nThursday: Shoulders\nFriday: Cardio",
+        category: "Fitness",
+        tags: ["Routine", "Personal"],
+        date: "2023-05-14",
+        attachments: []
+      },
+      {
+        id: 3,
+        title: "Shopping List",
+        content: "- Milk\n- Eggs\n- Bread\n- Fruits\n- Vegetables",
+        category: "Shopping",
+        tags: ["To-Do"],
+        date: "2023-05-13",
+        attachments: []
+      },
+      {
+        id: 4,
+        title: "Book Recommendations",
+        content: "1. Atomic Habits\n2. Deep Work\n3. The Psychology of Money\n4. Sapiens",
+        category: "Hobbies",
+        tags: ["Reading", "Ideas"],
+        date: "2023-05-12",
+        attachments: []
+      },
+      {
+        id: 5,
+        title: "Study Schedule",
+        content: "Math: 9-11 AM\nScience: 11-1 PM\nHistory: 2-4 PM\nEnglish: 4-6 PM",
+        category: "Study",
+        tags: ["Schedule", "Important"],
+        date: "2023-05-16",
+        attachments: []
+      }
+    ];
+
+    // Page navigation
+    registerLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      loginPage.style.display = 'none';
+      registerPage.style.display = 'flex';
+      registerError.style.display = 'none';
+      registerSuccess.style.display = 'none';
+    });
+
+    loginLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      registerPage.style.display = 'none';
+      loginPage.style.display = 'flex';
+      loginError.style.display = 'none';
+    });
+
+    forgotPasswordLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('Password reset functionality would be implemented here. For now, try "password123" for the admin account.');
+    });
+
+    // Check if user is already logged in
+    function checkLoginStatus() {
+      const savedUser = localStorage.getItem('currentUser');
+      const rememberMe = localStorage.getItem('rememberMe') === 'true';
+
+      if (savedUser && rememberMe) {
+        // Show loading page
+        loadingPage.style.display = 'flex';
+
+        // Simulate loading time
+        setTimeout(() => {
+          showApp(savedUser);
+        }, 2000);
+      }
+    }
+
+    // Handle login form submission
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const rememberMe = document.getElementById('rememberMe').checked;
+
+      // Validate credentials
+      const isValidUser = validUsers.some(user =>
+        user.username === username && user.password === password
+      );
+
+      if (isValidUser) {
+        // Save login state if "Remember me" is checked
+        if (rememberMe) {
+          localStorage.setItem('currentUser', username);
+          localStorage.setItem('rememberMe', 'true');
+        } else {
+          sessionStorage.setItem('currentUser', username);
+        }
+
+        // Show loading page
+        loginPage.style.display = 'none';
+        loadingPage.style.display = 'flex';
+
+        // Simulate loading time
+        setTimeout(() => {
+          showApp(username);
+        }, 2000);
+      } else {
+        loginError.style.display = 'block';
+      }
+    });
+
+    // Handle registration form submission
+    registerForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('regUsername').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('regConfirmPassword').value;
+      
+      // Reset messages
+      registerError.style.display = 'none';
+      registerSuccess.style.display = 'none';
+      
+      // Validate form
+      if (password !== confirmPassword) {
+        registerError.textContent = 'Passwords do not match.';
+        registerError.style.display = 'block';
+        return;
+      }
+      
+      if (password.length < 6) {
+        registerError.textContent = 'Password must be at least 6 characters long.';
+        registerError.style.display = 'block';
+        return;
+      }
+      
+      // Check if username already exists
+      const usernameExists = validUsers.some(user => user.username === username);
+      if (usernameExists) {
+        registerError.textContent = 'Username already exists. Please choose a different one.';
+        registerError.style.display = 'block';
+        return;
+      }
+      
+      // Check if email already exists
+      const emailExists = validUsers.some(user => user.email === email);
+      if (emailExists) {
+        registerError.textContent = 'Email already registered. Please use a different email.';
+        registerError.style.display = 'block';
+        return;
+      }
+      
+      // Add new user
+      validUsers.push({ username, password, email });
+      
+      // Save to localStorage
+      localStorage.setItem('etherxUsers', JSON.stringify(validUsers));
+      
+      // Show success message
+      registerSuccess.style.display = 'block';
+      
+      // Clear form
+      registerForm.reset();
+      
+      // Auto-login after registration
+      setTimeout(() => {
+        localStorage.setItem('currentUser', username);
+        localStorage.setItem('rememberMe', 'true');
+        registerPage.style.display = 'none';
+        loadingPage.style.display = 'flex';
+        setTimeout(() => {
+          showApp(username);
+        }, 2000);
+      }, 1000);
+    });
+
+    // Show the note-taking app
+    function showApp(username) {
+      loginPage.style.display = 'none';
+      registerPage.style.display = 'none';
+      loadingPage.style.display = 'none';
+      appContainer.style.display = 'flex';
+      userGreeting.textContent = `Welcome, ${username}!`;
+
+      // Initialize the note app
+      initApp();
+    }
+
+    // Handle logout
+    logoutBtn.addEventListener('click', function() {
+      localStorage.removeItem('currentUser');
+      sessionStorage.removeItem('currentUser');
+      localStorage.removeItem('rememberMe');
+
+      appContainer.style.display = 'none';
+      loadingPage.style.display = 'flex';
+
+      // Simulate loading time
+      setTimeout(() => {
+        loadingPage.style.display = 'none';
+        loginPage.style.display = 'flex';
+
+        // Reset login form
+        loginForm.reset();
+        loginError.style.display = 'none';
+      }, 2000);
+    });
+
+    // Initialize the note app
+    function initApp() {
+      renderNotes(getFilteredNotes());
+      setupEventListeners();
+    }
+
+    // Get filtered notes based on current category and search
+    function getFilteredNotes() {
+      let filteredNotes = [...sampleNotes];
+
+      // Filter by category
+      if (currentCategory !== 'all') {
+        filteredNotes = filteredNotes.filter(note => note.category === currentCategory);
+      }
+
+      // Filter by search query
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        filteredNotes = filteredNotes.filter(note =>
+          note.title.toLowerCase().includes(query) ||
+          note.content.toLowerCase().includes(query) ||
+          note.tags.some(tag => tag.toLowerCase().includes(query))
+        );
+      }
+
+      // Sort by date if enabled
+      if (isSortedByDate) {
+        filteredNotes.sort((a, b) => new Date(b.date) - new Date(a.date));
+      }
+
+      return filteredNotes;
+    }
+
+    // Render notes to the grid
+    function renderNotes(notes) {
+      notesContainer.innerHTML = '';
+
+      if (notes.length === 0) {
+        notesContainer.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #666;">
+            <h3>No notes found</h3>
+            <p>${searchQuery ? 'Try a different search term' : 'Click the "New Note" button to create your first note!'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      notes.forEach(note => {
+        const noteCard = document.createElement('div');
+        noteCard.className = 'note-card';
+        noteCard.setAttribute('data-id', note.id);
+
+        const contentPreview = note.content.length > 100
+          ? note.content.substring(0, 100) + '...'
+          : note.content;
+
+        noteCard.innerHTML = `
+          <div class="note-actions">
+            <button class="action-btn edit-note" title="Edit">✏️</button>
+            <button class="action-btn delete-note" title="Delete">🗑️</button>
+          </div>
+          <h3 class="note-title">${note.title}</h3>
+          <p class="note-content">${contentPreview}</p>
+          <div class="note-tags">
+            ${note.tags.map(tag => `<span class="note-tag">${tag}</span>`).join('')}
+          </div>
+          <div class="note-meta">
+            <span>${note.category}</span>
+            <span>${formatDate(note.date)}</span>
+          </div>
+        `;
+
+        notesContainer.appendChild(noteCard);
+      });
+
+      // Add event listeners to note cards
+      document.querySelectorAll('.note-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.classList.contains('action-btn')) {
+            const noteId = parseInt(card.getAttribute('data-id'));
+            openNoteEditor(noteId);
+          }
+        });
+      });
+
+      // Add event listeners to edit buttons
+      document.querySelectorAll('.edit-note').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const noteId = parseInt(btn.closest('.note-card').getAttribute('data-id'));
+          openNoteEditor(noteId);
+        });
+      });
+
+      // Add event listeners to delete buttons
+      document.querySelectorAll('.delete-note').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const noteId = parseInt(btn.closest('.note-card').getAttribute('data-id'));
+          deleteNote(noteId);
+        });
+      });
+    }
+
+    // Format date for display
+    function formatDate(dateString) {
+      const options = { year: 'numeric', month: 'short', day: 'numeric' };
+      return new Date(dateString).toLocaleDateString(undefined, options);
+    }
+
+    // Open note editor
+    function openNoteEditor(noteId = null) {
+      currentAttachments = [];
+      currentTags = [];
+
+      if (noteId) {
+        // Edit existing note
+        const note = sampleNotes.find(n => n.id === noteId);
+        if (note) {
+          currentNote = note;
+          document.getElementById('editorTitle').textContent = 'Edit Note';
+          noteTitle.value = note.title;
+          noteContent.value = note.content;
+          noteCategory.value = note.category;
+          currentAttachments = [...note.attachments];
+          currentTags = [...note.tags];
+          renderAttachments();
+          renderTags();
+        }
+      } else {
+        // Create new note
+        currentNote = null;
+        document.getElementById('editorTitle').textContent = 'New Note';
+        noteTitle.value = '';
+        noteContent.value = '';
+        noteCategory.value = 'Work';
+        attachmentsContainer.innerHTML = '';
+        renderTags();
+      }
+
+      noteEditor.style.display = 'flex';
+    }
+
+    // Close note editor
+    function closeNoteEditor() {
+      noteEditor.style.display = 'none';
+      currentNote = null;
+      currentAttachments = [];
+      currentTags = [];
+    }
+
+    // Delete note
+    function deleteNote(noteId) {
+      if (confirm('Are you sure you want to delete this note?')) {
+        const noteIndex = sampleNotes.findIndex(n => n.id === noteId);
+        if (noteIndex !== -1) {
+          sampleNotes.splice(noteIndex, 1);
+          renderNotes(getFilteredNotes());
+        }
+      }
+    }
+
+    // Save note
+    function saveNote() {
+      const title = noteTitle.value.trim();
+      const content = noteContent.value.trim();
+      const category = noteCategory.value;
+
+      if (!title) {
+        alert('Please enter a title for your note');
+        return;
+      }
+
+      if (currentNote) {
+        // Update existing note
+        currentNote.title = title;
+        currentNote.content = content;
+        currentNote.category = category;
+        currentNote.attachments = [...currentAttachments];
+        currentNote.tags = [...currentTags];
+      } else {
+        // Create new note
+        const newNote = {
+          id: sampleNotes.length > 0 ? Math.max(...sampleNotes.map(n => n.id)) + 1 : 1,
+          title,
+          content,
+          category: category,
+          tags: [...currentTags],
+          date: new Date().toISOString().split('T')[0],
+          attachments: [...currentAttachments]
+        };
+        sampleNotes.push(newNote);
+      }
+
+      renderNotes(getFilteredNotes());
+      alert('Note saved successfully!');
+      closeNoteEditor();
+    }
+
+    // Render tags in the editor
+    function renderTags() {
+      // Clear existing tags except the input field
+      const existingTags = tagInput.querySelectorAll('.tag');
+      existingTags.forEach(tag => tag.remove());
+
+      // Add current tags
+      currentTags.forEach((tag, index) => {
+        const tagElement = document.createElement('span');
+        tagElement.className = 'tag';
+        tagElement.innerHTML = `
+          ${tag}
+          <span class="remove-tag" data-index="${index}">×</span>
+        `;
+        tagInput.insertBefore(tagElement, tagInputField);
+      });
+
+      // Add event listeners to remove buttons
+      tagInput.querySelectorAll('.remove-tag').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const index = parseInt(e.target.getAttribute('data-index'));
+          currentTags.splice(index, 1);
+          renderTags();
+        });
+      });
+    }
+
+    // Render attachments in the editor
+    function renderAttachments() {
+      attachmentsContainer.innerHTML = '';
+
+      currentAttachments.forEach((attachment, index) => {
+        const attachmentItem = document.createElement('div');
+        attachmentItem.className = 'attachment-item';
+
+        let attachmentContent = '';
+
+        if (attachment.type === 'image') {
+          attachmentContent = `
+            <div class="attachment-info">
+              <span class="attachment-icon">🖼️</span>
+              <span>${attachment.name}</span>
+            </div>
+            <img src="${attachment.url}" class="image-preview" alt="${attachment.name}">
+          `;
+        } else if (attachment.type === 'audio') {
+          attachmentContent = `
+            <div class="attachment-info">
+              <span class="attachment-icon">🎵</span>
+              <span>${attachment.name}</span>
+            </div>
+            <audio controls class="audio-player">
+              <source src="${attachment.url}" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          `;
+        } else {
+          attachmentContent = `
+            <div class="attachment-info">
+              <span class="attachment-icon">📎</span>
+              <span>${attachment.name}</span>
+            </div>
+          `;
+        }
+
+        attachmentItem.innerHTML = `
+          ${attachmentContent}
+          <div class="attachment-actions">
+            <button class="attachment-action view-attachment" title="View">👁️</button>
+            <button class="attachment-action delete-attachment" title="Delete">🗑️</button>
+          </div>
+        `;
+
+        // Add event listeners
+        const deleteBtn = attachmentItem.querySelector('.delete-attachment');
+        deleteBtn.addEventListener('click', () => {
+          currentAttachments.splice(index, 1);
+          renderAttachments();
+        });
+
+        const viewBtn = attachmentItem.querySelector('.view-attachment');
+        viewBtn.addEventListener('click', () => {
+          if (attachment.type === 'image' || attachment.type === 'file') {
+            window.open(attachment.url, '_blank');
+          }
+          // Audio files are already playable in the player
+        });
+
+        attachmentsContainer.appendChild(attachmentItem);
+      });
+    }
+
+    // Handle file uploads
+    function handleFileUpload(fileInput, type) {
+      fileInput.addEventListener('change', function(e) {
+        const files = e.target.files;
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const reader = new FileReader();
+
+          reader.onload = function(e) {
+            const attachment = {
+              id: Date.now() + i,
+              name: file.name,
+              type: type,
+              url: e.target.result,
+              file: file
+            };
+
+            currentAttachments.push(attachment);
+            renderAttachments();
+          };
+
+          reader.readAsDataURL(file);
+        }
+
+        // Reset the file input
+        fileInput.value = '';
+      });
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+      newNoteBtn.addEventListener('click', () => openNoteEditor());
+      closeEditor.addEventListener('click', closeNoteEditor);
+      cancelNoteBtn.addEventListener('click', closeNoteEditor);
+      saveNoteBtn.addEventListener('click', saveNote);
+
+      // File upload handlers
+      addImageBtn.addEventListener('click', () => imageInput.click());
+      addFileBtn.addEventListener('click', () => fileInput.click());
+      addAudioBtn.addEventListener('click', () => audioInput.click());
+
+      // Set up file input handlers
+      handleFileUpload(imageInput, 'image');
+      handleFileUpload(fileInput, 'file');
+      handleFileUpload(audioInput, 'audio');
+
+      // Checklist button
+      document.getElementById('addChecklistBtn').addEventListener('click', () => {
+        noteContent.value += '\n- [ ] New checklist item';
+      });
+
+      // Tag input handler
+      tagInputField.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const tag = tagInputField.value.trim();
+          if (tag && !currentTags.includes(tag)) {
+            currentTags.push(tag);
+            renderTags();
+            tagInputField.value = '';
+          }
+        }
+      });
+
+      // Category filter
+      categoryItems.forEach(item => {
+        item.addEventListener('click', () => {
+          // Remove active class from all items
+          categoryItems.forEach(i => i.classList.remove('active'));
+          // Add active class to clicked item
+          item.classList.add('active');
+          // Update current category
+          currentCategory = item.getAttribute('data-category');
+          // Update header
+          notesHeader.textContent = currentCategory === 'all' ? 'All Notes' : `${currentCategory} Notes`;
+          // Re-render notes
+          renderNotes(getFilteredNotes());
+        });
+      });
+
+      // Search functionality
+      searchBtn.addEventListener('click', () => {
+        searchQuery = searchInput.value.trim();
+        renderNotes(getFilteredNotes());
+      });
+
+      searchInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') {
+          searchQuery = searchInput.value.trim();
+          renderNotes(getFilteredNotes());
+        }
+      });
+
+      // Sort functionality
+      sortBtn.addEventListener('click', () => {
+        isSortedByDate = !isSortedByDate;
+        sortBtn.textContent = isSortedByDate ? 'Sort by Date ▼' : 'Sort by Date ▲';
+        renderNotes(getFilteredNotes());
+      });
+    }
+
+    // Initialize the app when the page loads
+    document.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+  </script>
+</body>
+</html>                 
